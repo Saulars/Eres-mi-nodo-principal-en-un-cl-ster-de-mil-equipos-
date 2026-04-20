@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para ti ❤️</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle, #ff9a9e 0%, #fecfef 100%);
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+            /* Evita que la pantalla se mueva */
+            height: 100vh;
+            width: 100vw;
+            touch-action: none;
+            /* Desactiva gestos del navegador para mejor control */
+        }
+
+        h1 {
+            margin-top: 30px;
+            font-size: 2.2em;
+            padding: 0 10px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 10;
+
+            /* CAMBIA EL COLOR AQUÍ */
+            color: #000000;
+            /* Blanco */
+            /* color: #fff0f3;  Un rosa muy muy clarito */
+            /* color: #ffd700;  Dorado (para tu futura esposa queda genial) */
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            background-color: #ff4d6d;
+            color: white;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+            position: relative;
+            z-index: 10;
+            -webkit-tap-highlight-color: transparent;
+            /* Quita el cuadro azul al tocar en móvil */
+        }
+
+        .corazon {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            pointer-events: none;
+            animation: flotar 4s ease-in forwards;
+            z-index: 5;
+        }
+
+        @keyframes flotar {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-110vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        .palabra {
+            position: absolute;
+            color: #000000;
+            white-space: nowrap;
+            background: rgba(255, 255, 255, 0.25);
+            padding: 4px 10px;
+            border-radius: 15px;
+            backdrop-filter: blur(4px);
+            font-size: 0.9em;
+            /* Texto un poco más pequeño */
+            font-weight: bold;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .firma {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 0.9em;
+            color: rgba(0, 0, 0, 0.8);
+            /* Un blanco sutil para que no distraiga */
+            font-style: italic;
+            z-index: 20;
+            /* Para que siempre esté por encima de las palabras */
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.2);
+            font-family: 'Georgia', serif;
+            /* Un estilo de letra más elegante */
+        }
+
+        /* En móviles, bajamos un poco el tamaño para que no estorbe */
+        @media (max-width: 600px) {
+            .firma {
+                font-size: 0.75em;
+                bottom: 10px;
+                right: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Para mi mujer hermosa ❤️</h1>
+    <button id="btnSorpresa" onclick="iniciar()">Pulsa aquí</button>
+
+    <script>
+        const frases = [
+            "Te amo ❤️", "I love you ❤️", "Je t’aime ❤️", "Ti amo ❤️",
+            "Eu te amo ❤️", "愛してる ❤️", "사랑해 ❤️", "我爱你 ❤️",
+            "Ti amo, ragazza mia ❤️", "Belle fille ❤️", "La mia vita ❤️", "私の心 ❤️",
+            "Mon chouchou ❤️", // Francés: Mi favorito/a
+            "My person ❤️",
+            "Saranghae ❤️",
+            "ma chérie ❤️",   // Francés: Mi querida
+            "Amo tutto di te ❤️",
+            "Always you ❤️",
+            "Innamorato di te ❤️", // Italiano: Enamorado de ti
+            "El amor de mi vida ❤️",
+            "La mia regina ❤️",
+            "My princess ❤️",
+            "La mia laureata ❤️",
+            "the most beautiful ❤️",
+            "Tu es la femme de ma vie ❤️",
+            "사랑스러운 ❤️", // Coreano: Amoroso/a
+            "Ma femme ❤️",
+        ];
+
+        let targetX = -1000;
+        let targetY = -1000;
+
+        // Soporte para Mouse
+        document.addEventListener("mousemove", (e) => {
+            targetX = e.clientX;
+            targetY = e.clientY;
+        });
+
+        // Soporte para Touch (Celulares)
+        document.addEventListener("touchmove", (e) => {
+            targetX = e.touches[0].clientX;
+            targetY = e.touches[0].clientY;
+        }, { passive: false });
+
+        function iniciar() {
+            // Esconder el botón para que no estorbe en la pantalla pequeña
+            document.getElementById("btnSorpresa").style.display = "none";
+            crearPalabras();
+            setInterval(crearCorazones, 400);
+        }
+
+        function crearPalabras() {
+            frases.forEach((texto) => {
+                const palabra = document.createElement("div");
+                palabra.className = "palabra";
+                palabra.innerText = texto;
+                document.body.appendChild(palabra);
+
+                // Posiciones iniciales más centradas para móvil
+                let x = Math.random() * (window.innerWidth - 80);
+                let y = Math.random() * (window.innerHeight - 80);
+                let velX = (Math.random() - 0.5) * 1.5;
+                let velY = (Math.random() - 0.5) * 1.5;
+
+                function animar() {
+                    // 1. ELIMINAMOS LA FRICCIÓN PESADA
+                    // Usamos 0.998 para que casi no pierdan velocidad, manteniendo el impulso
+                    velX *= 0.998;
+                    velY *= 0.998;
+
+                    // 2. VELOCIDAD MÍNIMA "ANTI-REPOSO"
+                    // Si la palabra se mueve muy lento, le damos un empujoncito para que nunca se quede quieta
+                    const minVel = 0.5;
+                    if (Math.abs(velX) < minVel) velX += (Math.random() - 0.5) * 0.1;
+                    if (Math.abs(velY) < minVel) velY += (Math.random() - 0.5) * 0.1;
+
+                    // 3. INTERACCIÓN MAGNÉTICA (Atracción suave)
+                    const distDX = targetX - x;
+                    const distDY = targetY - y;
+                    const distancia = Math.sqrt(distDX * distDX + distDY * distDY);
+
+                    if (distancia < 200) {
+                        velX += distDX * 0.0005;
+                        velY += distDY * 0.0005;
+                    }
+
+                    // 4. REPULSIÓN ENTRE FRASES (Para que no se encimen)
+                    const todasLasPalabras = document.querySelectorAll('.palabra');
+                    todasLasPalabras.forEach(otra => {
+                        if (otra === palabra) return;
+                        const otraX = parseFloat(otra.style.left);
+                        const otraY = parseFloat(otra.style.top);
+                        const dx = x - otraX;
+                        const dy = y - otraY;
+                        const distEntreEllas = Math.sqrt(dx * dx + dy * dy);
+
+                        if (distEntreEllas < 70) {
+                            velX += dx * 0.001;
+                            velY += dy * 0.001;
+                        }
+                    });
+
+                    // 5. APLICAR MOVIMIENTO
+                    x += velX;
+                    y += velY;
+
+                    // 6. REBOTE ELÁSTICO (Como una pelota en el espacio)
+                    const ancho = palabra.offsetWidth;
+                    const alto = palabra.offsetHeight;
+
+                    if (x <= 0) {
+                        x = 0;
+                        velX = Math.abs(velX); // Rebota a la derecha
+                    } else if (x >= window.innerWidth - ancho) {
+                        x = window.innerWidth - ancho;
+                        velX = -Math.abs(velX); // Rebota a la izquierda
+                    }
+
+                    if (y <= 0) {
+                        y = 0;
+                        velY = Math.abs(velY); // Rebota abajo
+                    } else if (y >= window.innerHeight - alto) {
+                        y = window.innerHeight - alto;
+                        velY = -Math.abs(velY); // Rebota arriba
+                    }
+
+                    // 7. ROTACIÓN SUAVE
+                    // Las palabras giran un poquito según su velocidad, como si flotaran
+                    const rotacion = velX * 5;
+                    palabra.style.transform = `translate(${x}px, ${y}px) rotate(${rotacion}deg)`;
+
+                    // Usamos left/top 0 y transform para que el movimiento sea más fluido (60fps)
+                    palabra.style.left = "0px";
+                    palabra.style.top = "0px";
+
+                    requestAnimationFrame(animar);
+                }
+                animar();
+            });
+        }
+
+        function crearCorazones() {
+            const corazon = document.createElement("div");
+            corazon.className = "corazon";
+            corazon.innerHTML = "❤️";
+            corazon.style.left = Math.random() * 90 + "vw";
+            corazon.style.top = "100vh";
+
+            const size = Math.random() * 15 + 10;
+            corazon.style.fontSize = size + "px";
+
+            document.body.appendChild(corazon);
+
+            setTimeout(() => {
+                corazon.remove();
+            }, 4000);
+        }
+    </script>
+    <div class="firma">Del ingeniero para su licenciada ❤️</div>
+
+</body>
+
+</html>
